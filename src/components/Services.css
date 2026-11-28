@@ -1,0 +1,907 @@
+/* =====================
+   HOW I WORK — Card-Free Scroll-Driven Movie Journey (6 Scenes)
+   ===================== */
+.story-section {
+  position: relative;
+  padding: 0;
+}
+
+.story-runway {
+  position: relative;
+  min-height: 360vh;
+}
+
+.story-sticky {
+  --story-p: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 615px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.5vh, 18px);
+  padding: calc(var(--frame-w) + 22px) 0 calc(var(--frame-w) + 84px);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.cinema-section-head {
+  flex-shrink: 0;
+}
+.cinema-section-head .section-head {
+  margin-bottom: 0;
+}
+.cinema-section-head .section-sub {
+  max-width: 295px;
+}
+
+/* ── Widescreen Cinema Screen Container ── */
+.cinema-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.cinema-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 410px;
+  border-radius: clamp(20px, 2vw, 28px);
+  background: #0a0a10;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 0 84px rgba(0, 0, 0, 0.68),
+    0 28px 64px rgba(10, 10, 18, 0.24);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+:root[data-theme='dark'] .cinema-screen {
+  box-shadow:
+    inset 0 0 84px rgba(0, 0, 0, 0.72),
+    0 30px 72px rgba(0, 0, 0, 0.65);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Shifting Scenic Ambient Glow (zero cards/boxes, pure film lighting) */
+.cinema-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: background 0.7s ease;
+  background:
+    radial-gradient(62% 58% at 50% 42%, rgba(255, 110, 168, 0.16) 0%, transparent 72%),
+    radial-gradient(40% 34% at 20% 78%, rgba(127, 93, 232, 0.1) 0%, transparent 75%);
+}
+.cinema-screen--yellow .cinema-ambient {
+  background:
+    radial-gradient(64% 60% at 50% 42%, rgba(253, 226, 59, 0.16) 0%, transparent 72%),
+    radial-gradient(40% 34% at 80% 25%, rgba(236, 203, 52, 0.08) 0%, transparent 75%);
+}
+.cinema-screen--sky .cinema-ambient {
+  background:
+    radial-gradient(64% 60% at 50% 42%, rgba(56, 165, 255, 0.18) 0%, transparent 72%),
+    radial-gradient(36% 36% at 24% 24%, rgba(168, 216, 255, 0.1) 0%, transparent 75%);
+}
+.cinema-screen--lavender .cinema-ambient {
+  background:
+    radial-gradient(64% 60% at 50% 42%, rgba(167, 139, 250, 0.19) 0%, transparent 72%),
+    radial-gradient(40% 34% at 78% 72%, rgba(205, 187, 255, 0.09) 0%, transparent 75%);
+}
+.cinema-screen--indigo .cinema-ambient {
+  background:
+    radial-gradient(64% 60% at 50% 42%, rgba(129, 140, 248, 0.2) 0%, transparent 72%),
+    radial-gradient(38% 36% at 25% 30%, rgba(253, 226, 59, 0.09) 0%, transparent 75%);
+}
+.cinema-screen--green .cinema-ambient {
+  background:
+    radial-gradient(66% 62% at 50% 42%, rgba(25, 163, 90, 0.22) 0%, transparent 72%),
+    radial-gradient(42% 38% at 32% 28%, rgba(253, 226, 59, 0.12) 0%, transparent 75%);
+}
+
+/* Letterbox Top & Bottom Cinema Matte Bars with Subtle Sprockets */
+.cinema-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px clamp(14px, 2vw, 24px);
+  background: rgba(6, 6, 10, 0.88);
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+}
+.cinema-bar--top {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.cinema-bar--bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 9px clamp(14px, 2vw, 24px);
+}
+.cinema-bar--top::after,
+.cinema-bar--bottom::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.14) 0 10px,
+    transparent 10px 26px
+  );
+}
+.cinema-bar--top::after { bottom: 0; }
+.cinema-bar--bottom::before { top: 0; }
+
+.cinema-rec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+  white-space: nowrap;
+}
+.cinema-rec__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.75);
+}
+.cinema-rec__dot.is-live {
+  animation: recBlink 1s ease-in-out infinite;
+}
+@keyframes recBlink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.35; transform: scale(0.8); }
+}
+
+.cinema-reel-tabs {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cinema-reel-tabs::-webkit-scrollbar { display: none; }
+
+.cinema-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.56);
+  white-space: nowrap;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s var(--ease-spring);
+}
+.cinema-tab:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.cinema-tab.is-done {
+  color: rgba(255, 255, 255, 0.84);
+}
+.cinema-tab.is-active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+.cinema-tab__num {
+  font-family: var(--font-display);
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.cinema-play-btn {
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: #fde23b;
+  color: #0e0e14;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(253, 226, 59, 0.28);
+  transition: transform 0.25s var(--ease-spring), background 0.2s ease;
+}
+.cinema-play-btn:hover {
+  transform: scale(1.05);
+}
+.cinema-play-btn.is-playing {
+  background: #ffffff;
+  color: #0e0e14;
+}
+
+/* ── Main Movie Viewport & Panoramic World ── */
+.cinema-viewport {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  --vp-w: 960px;
+  --scene-w: min(820px, calc(var(--vp-w) * 0.82));
+}
+
+.cinema-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(36px, 5vw, 84px);
+  padding: 12px calc((var(--vp-w) - var(--scene-w)) / 2) 4px;
+  width: max-content;
+  will-change: transform;
+}
+
+.cinema-shot {
+  flex: 0 0 var(--scene-w);
+  width: var(--scene-w);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.26;
+  transform: scale(0.92);
+  filter: blur(1px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.55s var(--ease-spring),
+    filter 0.45s ease;
+}
+.cinema-shot.is-active {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+}
+
+/* Open Movie Stage — Zero Card Boxes */
+.cinema-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(165px, 24vh, 225px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.cinema-cast-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 3.6vw, 48px);
+  flex-wrap: wrap;
+}
+
+.cinema-cast {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.cinema-cast__name {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 0.02em;
+}
+
+/* Hari's 1:1 Squircle Cartoon Expression Medallions */
+.cinema-hari-medallion {
+  position: relative;
+  width: clamp(82px, 9.4vw, 108px);
+  height: clamp(82px, 9.4vw, 108px);
+  border-radius: 26px;
+  padding: 3px;
+  background: linear-gradient(145deg, #fde23b, #ff9bd2);
+  box-shadow: 0 14px 34px rgba(253, 226, 59, 0.25);
+  transition: transform 0.45s var(--ease-spring);
+}
+.cinema-hari-medallion img {
+  width: 100%;
+  height: 100%;
+  border-radius: 23px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.cinema-hari-medallion--sky {
+  background: linear-gradient(145deg, #38a5ff, #fde23b);
+  box-shadow: 0 16px 38px rgba(56, 165, 255, 0.34);
+}
+.cinema-hari-medallion--wow {
+  background: linear-gradient(145deg, #a78bfa, #fde23b, #38a5ff);
+  box-shadow: 0 16px 40px rgba(167, 139, 250, 0.36);
+}
+.cinema-hari-medallion--indigo {
+  background: linear-gradient(145deg, #818cf8, #fde23b);
+  box-shadow: 0 16px 40px rgba(129, 140, 248, 0.34);
+}
+.cinema-hari-medallion--green {
+  background: linear-gradient(145deg, #34d399, #fde23b);
+  box-shadow: 0 16px 40px rgba(52, 211, 153, 0.36);
+}
+.cinema-stage.is-live .cinema-hari-medallion {
+  animation: hariBob 3.4s ease-in-out infinite;
+}
+@keyframes hariBob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50%      { transform: translateY(-7px) rotate(1.5deg); }
+}
+
+.cinema-hari-badge {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: #fde23b;
+  color: #0e0e14;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.38);
+}
+.cinema-hari-badge--sky    { background: #38a5ff; color: #ffffff; }
+.cinema-hari-badge--wow    { background: #a78bfa; color: #ffffff; }
+.cinema-hari-badge--indigo { background: #6366f1; color: #ffffff; }
+.cinema-hari-badge--green  { background: #19a35a; color: #ffffff; }
+
+/* User Cast Character Orb */
+.cinema-cast__orb {
+  width: clamp(66px, 7.2vw, 86px);
+  height: clamp(66px, 7.2vw, 86px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3a2335, #1e1320);
+  border: 2px solid rgba(255, 110, 168, 0.45);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 28px rgba(255, 110, 168, 0.18);
+}
+.cinema-cast__orb--warm {
+  background: radial-gradient(circle at 35% 30%, #3d3316, #1c180a);
+  border-color: rgba(253, 226, 59, 0.45);
+  box-shadow: 0 12px 28px rgba(253, 226, 59, 0.16);
+}
+.cinema-cast__orb--happy {
+  background: radial-gradient(circle at 35% 30%, #153c27, #0b1f14);
+  border-color: rgba(52, 211, 153, 0.55);
+  box-shadow: 0 12px 30px rgba(52, 211, 153, 0.24);
+}
+.cinema-cast__emoji {
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1;
+}
+.cinema-stage.is-live .cinema-cast.is-stressed .cinema-cast__orb {
+  animation: shakeMild 2.4s ease-in-out infinite;
+}
+@keyframes shakeMild {
+  0%, 100% { transform: rotate(0deg); }
+  20%      { transform: rotate(-6deg); }
+  40%      { transform: rotate(5deg); }
+  60%      { transform: rotate(-3deg); }
+}
+
+/* Scene 01 Floating Chaos & Business Leak Pills */
+.cinema-prop-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.cinema-float {
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+.cinema-float--err  { background: rgba(239, 68, 68, 0.22); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+.cinema-float--q    { background: rgba(253, 226, 59, 0.16); color: #fde68a; border: 1px solid rgba(253, 226, 59, 0.3); }
+.cinema-float--slow { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.82); border: 1px solid rgba(255, 255, 255, 0.16); }
+
+.cinema-tangle-bridge {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.cinema-tangle-bridge span {
+  width: 14px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 110, 168, 0.55);
+}
+
+/* Scene 02 Dialogue Bubbles & Soundwave */
+.cinema-dialogue {
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  max-width: 190px;
+  text-align: center;
+}
+.cinema-dialogue--left {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.cinema-dialogue--right {
+  background: #fde23b;
+  color: #0e0e14;
+}
+.cinema-soundwave {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+}
+.cinema-soundwave span {
+  width: 4px;
+  height: var(--h);
+  border-radius: 999px;
+  background: #fde23b;
+  opacity: 0.75;
+}
+.cinema-stage.is-live .cinema-soundwave span {
+  animation: soundPulse 0.9s ease-in-out infinite alternate;
+}
+.cinema-soundwave span:nth-child(2) { animation-delay: 0.12s; }
+.cinema-soundwave span:nth-child(3) { animation-delay: 0.24s; }
+.cinema-soundwave span:nth-child(4) { animation-delay: 0.36s; }
+.cinema-soundwave span:nth-child(5) { animation-delay: 0.48s; }
+@keyframes soundPulse {
+  from { transform: scaleY(0.45); opacity: 0.45; }
+  to   { transform: scaleY(1.1); opacity: 1; }
+}
+
+/* Scene 03 UX Research + AI Pattern Clues */
+.cinema-stage--research {
+  flex-direction: row;
+  gap: clamp(14px, 3vw, 34px);
+}
+.cinema-clues {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cinema-clue {
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+.cinema-clue--1  { background: rgba(253, 226, 59, 0.18); color: #fef08a; border: 1px solid rgba(253, 226, 59, 0.28); }
+.cinema-clue--2  { background: rgba(56, 165, 255, 0.18); color: #bae6fd; border: 1px solid rgba(56, 165, 255, 0.32); }
+.cinema-clue--ai { background: rgba(167, 139, 250, 0.24); color: #ede9fe; border: 1px solid rgba(167, 139, 250, 0.42); }
+.cinema-beam {
+  width: clamp(28px, 4vw, 56px);
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(56, 165, 255, 0.25), #38a5ff, #fde23b);
+}
+
+.cinema-tool-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.cinema-tool-chips span {
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.cinema-tool-chips--bright span {
+  background: rgba(129, 140, 248, 0.24);
+  border-color: rgba(129, 140, 248, 0.45);
+  color: #e0e7ff;
+}
+
+/* Scene 04 Strategy & Smart AI Flow */
+.cinema-stage--idea {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2.8vw, 30px);
+}
+.cinema-before,
+.cinema-after {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cinema-tag-muted {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.45);
+  text-decoration: line-through;
+}
+.cinema-tag-clean {
+  font-size: 11px;
+  font-weight: 700;
+  color: #ddd6fe;
+}
+.cinema-mess-dots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+.cinema-mess-dots i {
+  display: block;
+  width: 22px;
+  height: 16px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.cinema-flow-chain {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cinema-flow-pill {
+  padding: 6px 11px;
+  border-radius: var(--r-pill);
+  background: rgba(145, 112, 255, 0.24);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cinema-flow-pill.is-ai {
+  background: rgba(253, 226, 59, 0.22);
+  border-color: rgba(253, 226, 59, 0.48);
+  color: #fde68a;
+}
+.cinema-flow-pill.is-green {
+  background: #19a35a;
+  border-color: #34d399;
+}
+.cinema-flow-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 12px;
+}
+
+/* Scene 05 UI Design & AI Prototyping Tools */
+.cinema-stage--design {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: clamp(16px, 3vw, 34px);
+}
+.cinema-craft-board {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.cinema-craft-swatches {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+.cinema-craft-swatches i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+/* Scene 06 Launch Mini Phone Mockup & Business Impact */
+.cinema-stage--launch {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: clamp(16px, 3vw, 38px);
+}
+.cinema-phone {
+  width: 148px;
+  padding: 9px 9px 11px;
+  border-radius: 22px;
+  background: #171722;
+  border: 2px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 18px 40px rgba(25, 163, 90, 0.26);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cinema-stage.is-live .cinema-phone {
+  animation: phoneFloat 3.6s ease-in-out infinite;
+}
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.cinema-phone__notch {
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+}
+.cinema-phone__screen {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cinema-phone__metric {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(25, 163, 90, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.cinema-phone__metric span {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.72);
+}
+.cinema-phone__metric strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: #6ee7b7;
+}
+.cinema-phone__btn {
+  padding: 6px;
+  border-radius: 999px;
+  background: #19a35a;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ── Bottom Movie Subtitles + Winding Map Track ── */
+.cinema-floor {
+  position: relative;
+  z-index: 2;
+  padding: 0 clamp(16px, 3vw, 44px) 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cinema-subtitles {
+  text-align: center;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  animation: subFadeIn 0.35s ease;
+}
+@keyframes subFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.cinema-sub__tag {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fde23b;
+}
+.cinema-sub__quote {
+  font-family: var(--font-display);
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+}
+.cinema-sub__narr {
+  font-size: clamp(12.5px, 1.15vw, 14px);
+  color: rgba(255, 255, 255, 0.74);
+  line-height: 1.45;
+}
+
+/* Animated Winding Map Route with Expressive Traveling Hari Avatar */
+.cinema-map-rail {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+}
+.cinema-map-svg {
+  width: 100%;
+  height: 28px;
+}
+.cinema-map-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 2.5;
+  stroke-dasharray: 5 7;
+  stroke-linecap: round;
+}
+.cinema-map-fill {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--story-p, 0));
+  filter: drop-shadow(0 0 8px rgba(253, 226, 59, 0.45));
+}
+
+.cinema-map-stops {
+  position: absolute;
+  inset: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 1;
+}
+.cinema-map-stop {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 2px solid #0a0a10;
+  transition: transform 0.3s var(--ease-spring), background 0.3s ease;
+}
+.cinema-map-stop.is-reached {
+  background: #fde23b;
+  transform: scale(1.25);
+  box-shadow: 0 0 8px rgba(253, 226, 59, 0.55);
+}
+
+.cinema-traveler {
+  position: absolute;
+  top: 50%;
+  left: clamp(16px, calc(var(--story-p, 0) * (100% - 32px) + 16px), calc(100% - 16px));
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 2px;
+  background: #fde23b;
+  box-shadow: 0 0 14px rgba(253, 226, 59, 0.55);
+  z-index: 3;
+}
+.cinema-traveler img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.cinema-timecode {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.04em;
+}
+.cinema-bottom-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cinema-next-btn,
+.cinema-cta-btn {
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: transform 0.25s var(--ease-spring);
+}
+.cinema-next-btn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+.cinema-cta-btn {
+  background: #19a35a;
+  color: #ffffff;
+}
+.cinema-next-btn:hover,
+.cinema-cta-btn:hover {
+  transform: scale(1.05);
+}
+
+/* ── Responsive (Mobile Horizontal Swipe Cinema) ── */
+@media (max-width: 760px), (prefers-reduced-motion: reduce) {
+  .story-runway {
+    min-height: 0;
+    height: auto !important;
+  }
+  .story-sticky {
+    position: static;
+    height: auto;
+    min-height: 0;
+    padding: var(--pad-section) 0;
+  }
+  .cinema-screen {
+    min-height: 465px;
+  }
+  .cinema-rec__text {
+    display: none;
+  }
+  .cinema-reel-tabs {
+    flex: 1;
+  }
+  .cinema-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .cinema-viewport.is-playing {
+    scroll-snap-type: none;
+  }
+  .cinema-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .cinema-track {
+    gap: 20px;
+    padding: 16px 8vw 8px;
+  }
+  .cinema-shot {
+    flex: 0 0 84vw;
+    width: 84vw;
+    scroll-snap-align: center;
+    opacity: 1;
+    transform: none !important;
+    filter: none !important;
+  }
+  .cinema-stage--research,
+  .cinema-stage--idea,
+  .cinema-stage--design {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .cinema-stage--launch {
+    gap: 12px;
+  }
+  .cinema-stage--launch .cinema-hari-medallion,
+  .cinema-stage--launch .cinema-cast__orb {
+    width: 62px;
+    height: 62px;
+  }
+  .cinema-stage--launch .cinema-phone {
+    width: 126px;
+  }
+}

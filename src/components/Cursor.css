@@ -1,0 +1,74 @@
+/* =====================
+   FLOATING ORANGE "VIEW" PILL CURSOR
+   ===================== */
+.cursor-view-pill {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ff8538;
+  color: #0e0e0e;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  opacity: 0;
+  box-shadow:
+    0 12px 28px rgba(255, 133, 56, 0.34),
+    0 4px 12px rgba(14, 14, 14, 0.14);
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.22s ease,
+    color 0.22s ease,
+    width 0.28s var(--ease-spring),
+    height 0.28s var(--ease-spring),
+    padding 0.24s ease,
+    box-shadow 0.24s ease;
+  will-change: transform, opacity;
+}
+
+.cursor-view-pill[data-variant='open'] {
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  background: #232327;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+}
+
+.cursor-view-pill[data-variant='scroll'] {
+  padding: 8px 15px;
+  background: #141418;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 26px rgba(14, 14, 14, 0.28);
+}
+
+:root[data-theme='dark'] .cursor-view-pill[data-variant='scroll'] {
+  background: var(--lavender);
+  color: var(--lavender-deep);
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 28px rgba(127, 93, 232, 0.34);
+}
+
+.cursor-view-pill[data-visible='true'] {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-view-pill {
+    display: none !important;
+  }
+}

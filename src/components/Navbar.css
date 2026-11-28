@@ -1,0 +1,269 @@
+/* =====================
+   BOTTOM NOTCH NAVBAR
+   ===================== */
+.island-header {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.island {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px calc(var(--frame-w) + 5px);
+  background: var(--notch-bg);
+  border-radius: 20px 20px 0 0;
+  pointer-events: all;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.14);
+  animation: notchRise 0.65s var(--ease-out) backwards;
+  transition:
+    padding 0.42s var(--ease-out),
+    gap 0.42s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+:root[data-theme='dark'] .island {
+  box-shadow:
+    0 -10px 32px rgba(0, 0, 0, 0.65),
+    0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Concave bottom-edge notch ears (meet the bottom black bezel cleanly) */
+.island::before,
+.island::after {
+  content: '';
+  position: absolute;
+  bottom: var(--frame-w);
+  width: 19px;
+  height: 18px;
+  pointer-events: none;
+}
+.island::before {
+  left: -18px;
+  background: radial-gradient(circle at 0 0, transparent 18px, var(--notch-bg) 18.5px);
+}
+.island::after {
+  right: -18px;
+  background: radial-gradient(circle at 100% 0, transparent 18px, var(--notch-bg) 18.5px);
+}
+
+@keyframes notchRise {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.island--open {
+  padding: 9px 12px calc(var(--frame-w) + 5px);
+  gap: 12px;
+  box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.24);
+}
+:root[data-theme='dark'] .island--open {
+  box-shadow:
+    0 -14px 36px rgba(0, 0, 0, 0.72),
+    0 -1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* Avatar circle */
+.island__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--yellow);
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+  transition: transform 0.35s var(--ease-spring);
+}
+.island__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.island:hover .island__avatar {
+  transform: scale(1.08) rotate(-5deg);
+}
+
+/* Brand text */
+.island__brand {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: -0.2px;
+  white-space: nowrap;
+}
+
+/* Centre slot: smoothly morphs between dots and nav */
+.island__center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.island__dots {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 0 6px;
+  max-width: 68px;
+  opacity: 1;
+  transform: scale(1);
+  overflow: hidden;
+  transition:
+    max-width 0.36s var(--ease-out),
+    padding 0.36s var(--ease-out),
+    opacity 0.2s var(--ease),
+    transform 0.28s var(--ease-out);
+}
+.island--open .island__dots {
+  max-width: 0;
+  padding: 0;
+  opacity: 0;
+  transform: scale(0.5);
+  pointer-events: none;
+}
+
+.dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: dotFloat 3s ease-in-out infinite;
+  transition: transform 0.25s var(--ease-spring);
+}
+.dot--v { background: var(--lavender); animation-delay: 0s; }
+.dot--y { background: var(--yellow);   animation-delay: 0.2s; }
+.dot--p { background: var(--pink);     animation-delay: 0.4s; }
+.dot--s { background: var(--sky);      animation-delay: 0.6s; }
+
+@keyframes dotFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-2px); }
+}
+
+/* Nav links (smoothly expanded) */
+.island__nav {
+  display: flex;
+  gap: 2px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    max-width 0.42s var(--ease-out),
+    opacity 0.25s var(--ease);
+}
+.island--open .island__nav {
+  max-width: 420px;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.island__link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 6px 11px;
+  border-radius: var(--r-pill);
+  opacity: 0;
+  transform: translateY(4px) scale(0.94);
+  transition:
+    opacity 0.28s var(--ease-out) 0ms,
+    transform 0.34s var(--ease-spring) 0ms,
+    background 0.2s ease,
+    color 0.2s ease;
+  white-space: nowrap;
+}
+.island--open .island__link {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 0.3s var(--ease-out) calc(var(--i, 0) * 40ms + 70ms),
+    transform 0.38s var(--ease-spring) calc(var(--i, 0) * 40ms + 70ms),
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.island--open .island__link:hover {
+  background: #282828;
+  color: #fff;
+  transform: translateY(-1px) scale(1.04);
+}
+.island--open .island__link:active { transform: scale(0.95); }
+
+/* Theme toggle */
+.island__theme {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s, transform 0.32s var(--ease-spring);
+}
+.island__theme:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  transform: scale(1.08) rotate(12deg);
+}
+.island__theme:active { transform: scale(0.92); }
+
+/* CTA pill */
+.island__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  color: var(--dark);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 13px 6px 11px;
+  border-radius: var(--r-pill);
+  transition: background 0.2s, transform 0.28s var(--ease-spring);
+  white-space: nowrap;
+}
+.island__cta:hover { background: #f3f3f3; transform: scale(1.03); }
+.island__cta:active { transform: scale(0.96); }
+
+/* Green availability dot */
+.island__green {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(25, 163, 90, 0.2);
+  animation: greenPulse 2.2s ease-in-out infinite;
+}
+
+/* Mobile */
+@media (max-width: 680px) {
+  .island__brand { display: none; }
+  .island {
+    max-width: calc(100vw - 24px);
+    gap: 5px;
+    padding: 8px 8px calc(var(--frame-w) + 4px);
+  }
+  .island--open {
+    gap: 4px;
+    padding: 8px 8px calc(var(--frame-w) + 4px);
+  }
+  .island__link { padding: 5px 6px; font-size: 11px; }
+  .island__theme { width: 26px; height: 26px; }
+  .island__cta { padding: 5px 9px 5px 8px; font-size: 11.5px; gap: 5px; }
+}
