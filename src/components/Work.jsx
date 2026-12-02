@@ -318,11 +318,9 @@ export default function Work() {
         <div className="about-statement reveal">
           <div className="about-statement__wrap">
             <p className="about-statement__text">
-              <span className="ink">{PROFILE.name}</span>
-              <span className="gray"> solves </span>
-              <span className="ink">business &amp; UX problems</span>
-              <span className="gray"> in {PROFILE.city} with user research, UI craft &amp; </span>
-              <span className="ink">AI tools</span>
+              <span className="ink">UI/UX Expert</span>
+              <span className="gray"> turning product problems into </span>
+              <span className="ink">simple, AI-ready experiences</span>
               <span className="gray">.</span>
             </p>
 
